@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas Premium</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+    <!-- Phosphor Icons for minimalist and beautiful icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1>Mi Día</h1>
+                    <p class="subtitle">Organiza tus compras y tareas</p>
+                </div>
+                <div class="header-actions">
+                    <a href="/whatsapp" class="btn-whatsapp" title="Enviar por WhatsApp" target="_blank">
+                        <i class="ph ph-whatsapp-logo"></i> WhatsApp
+                    </a>
+                    <a href="/export" class="btn-export" title="Exportar a TXT">
+                        <i class="ph ph-download-simple"></i> Exportar
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <section class="quick-add-section">
+            <h3 class="section-title">Añadir Rápidamente</h3>
+            <div class="chips-container">
+                {% for item in supermarket_items %}
+                <form action="/add" method="POST" class="chip-form">
+                    <input type="hidden" name="title" value="{{ item }}">
+                    <button type="submit" class="chip-btn">
+                        <i class="ph ph-plus"></i> {{ item }}
+                    </button>
+                </form>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="add-task-section">
+            <form action="/add" method="POST" class="add-task-form">
+                <div class="input-group">
+                    <i class="ph ph-plus form-icon"></i>
+                    <input type="text" name="title" placeholder="¿Qué necesitas hacer hoy?" required autocomplete="off">
+                </div>
+                <button type="submit" class="btn-primary">
+                    Agregar
+                </button>
+            </form>
+        </section>
+
+        <section class="tasks-section">
+            {% if tasks|length == 0 %}
+                <div class="empty-state">
+                    <div class="empty-icon-wrap">
+                        <i class="ph ph-check-circle"></i>
+                    </div>
+                    <p>Todo está tranquilo. ¡Disfruta tu día!</p>
+                </div>
+            {% else %}
+                <ul class="task-list">
+                    {% for task in tasks %}
+                    <li class="task-item {% if task.completed %}completed{% endif %}">
+                        <div class="task-content">
+                            <a href="/toggle/{{ task.id }}" class="toggle-btn" aria-label="Marcar tarea">
+                                {% if task.completed %}
+                                    <i class="ph-fill ph-check-circle checked-icon"></i>
+                                {% else %}
+                                    <i class="ph ph-circle unchecked-icon"></i>
+                                {% endif %}
+                            </a>
+                            <span class="task-title">{{ task.title }}</span>
+                        </div>
+                        <a href="/delete/{{ task.id }}" class="delete-btn" aria-label="Eliminar tarea">
+                            <i class="ph ph-trash"></i>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>
