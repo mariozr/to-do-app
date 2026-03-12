@@ -74,7 +74,7 @@ async def share_whatsapp():
     content += "==============================\n\n"
     for task in tasks:
         # Use unicode escapes for emojis to avoid file encoding issues on Windows
-        status = "\u2705" if task["completed"] else "\u2B1C"
+        status = "\u2705" if task["completed"] else "[]"
         content += f"{status} {task['title']}\n"
     
     encoded_text = urllib.parse.quote(content)
